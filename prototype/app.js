@@ -4325,7 +4325,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
   const HID=[['pltr',0,'+17,9 %','потенциал к входу'],['aapl',2,'+21,3 %','потенциал к входу'],['nvda',1,'+14,6 %','цель аналитика']];
   const W3=(document.querySelector('#scrKind [data-kind="ss"] .k3d')||{}).src||'';
   const tkPx=(k,ss)=>ss?(k==='aapl'?r2(midPx()*SSF()):ssP(k)):(k==='aapl'?midPx():TK[k].p);
-  const hidTile=i=>{ const h=HID.find(z=>z[1]===i); return '<div class="tile hid-c tk10i" role="button" tabindex="0" data-hid="'+i+'"><span class="hid-t">Аналитика Freedom</span><i class="hid-ln"></i><b class="hid-k">'+TK[h[0]].t+'</b><b class="hid-p">'+h[2]+'</b><span class="hid-s">'+h[3]+'</span><button class="hid-b" data-hid-all>Все идеи</button></div>'; };
+  const hidTile=i=>{ const h=HID.find(z=>z[1]===i); return '<div class="tile hid-c hid-v2 tk10i" role="button" tabindex="0" data-hid="'+i+'"><span class="hid-t">Аналитика Freedom</span><b class="hid-k">'+TK[h[0]].t+'</b><span class="hid-p">'+h[2]+'</span><span class="hid-s">'+h[3]+'</span></div>'; };
   function tkTile(x,cls){ if(x.startsWith('idea:')) return hidTile(+x.slice(5)); if(x.startsWith('opi:')) return ctOpIdea(+x.slice(4)); if(x==='promo') return '<button class="promo tile ct-bn ct-b-fut" data-promo data-nblt data-bn="fut"><span class="bt">Долгосрочные инвестиции</span><span class="bs">Доход известен заранее</span><span class="bp">до 6,8 %</span></button>';
     const ss=x.startsWith('ss:'), k=ss?x.slice(3):x, t=TK[k], p=tkPx(k,ss), y=t.y;
     return '<div class="'+(cls||'tile')+(ss?' sst':'')+' tk10" role="button" tabindex="0" data-tk="'+k+'" data-x="'+x+'">'+(ss?'<span class="sst-lg">'+lgHTML(k)+'<img class="k3d" src="'+W3+'" alt=""></span>':lgHTML(k))+
@@ -4462,7 +4462,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
 
   // ── главная: карточки «Аналитика Freedom» → подробная идея ──
   function hmIdeas(){ const d=document.createElement('div'); d.className='hm-blk hid-blk';
-    d.innerHTML='<div class="hm-h">Инвестидеи<button class="hid-all" data-hid-all>Все</button></div><div class="hid-row">'+HID.map(([k,i,p,s])=>'<div class="hid-c" role="button" tabindex="0" data-hid="'+i+'"><span class="hid-t">Аналитика Freedom</span><i class="hid-ln"></i><b class="hid-k">'+TK[k].t+'</b><b class="hid-p">'+p+'</b><span class="hid-s">'+s+'</span><button class="hid-b" data-hid-all>Все идеи</button></div>').join('')+'</div>';
+    d.innerHTML='<div class="hm-h">Инвестидеи<button class="hid-all" data-hid-all>Все</button></div><div class="hid-row">'+HID.map(([k,i,p,s])=>'<div class="hid-c hid-v2" role="button" tabindex="0" data-hid="'+i+'"><span class="hid-t">Аналитика Freedom</span><b class="hid-k">'+TK[k].t+'</b><span class="hid-p">'+p+'</span><span class="hid-s">'+s+'</span></div>').join('')+'</div>';
     return d; }
 
   // ── главная: блок «Аналитика Freedom» (обзор рынка + инвестидеи) — и у клиента, и у новичка ──

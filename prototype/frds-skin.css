@@ -485,3 +485,13 @@
 @keyframes nb3ok{to{background:#4ebc73;box-shadow:none}}
 @keyframes nb3ck{to{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){.nb3d *,.nb3d-halo,.nb3d-sh{animation-duration:.001s!important;animation-iteration-count:1!important}}
+
+/* 30.11 · промоплитка «Аналитика Freedom» — актуальный дизайн (Figma 15251:237762): фон с графиком, плашка потенциала, без кнопки «Все идеи» */
+.hid-c.hid-v2,#device .cat-g .tile.hid-c.hid-v2,#device .ct-g .tile.hid-c.hid-v2{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;padding:14px!important;border-radius:24px;color:#fff;background:#1f5c33!important;box-shadow:none!important}
+.hid-c.hid-v2::before{content:'';position:absolute;inset:0;z-index:-1;background:url(media/idea-bg.jpg) center/cover no-repeat;border-radius:inherit;pointer-events:none}
+.hid-c.hid-v2[data-hid="2"]::before{filter:hue-rotate(100deg) saturate(1.1)}
+.hid-c.hid-v2[data-hid="1"]::before{filter:hue-rotate(150deg)}
+.hid-c.hid-v2 .hid-t{font-size:13px!important;line-height:23px!important;font-weight:700!important}
+.hid-c.hid-v2 .hid-k,#device .tile.hid-c.hid-v2 .hid-k{font-size:30px!important;line-height:23px!important;font-weight:700;letter-spacing:0;margin-top:2px}
+.hid-c.hid-v2 .hid-p{display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:28px;box-sizing:border-box;padding:0 6px;margin-top:6px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);font-size:14px;line-height:20px;font-weight:600}
+.hid-c.hid-v2 .hid-s{font-size:12px!important;line-height:17px!important;color:#fff!important;margin:2px 0 0!important}
