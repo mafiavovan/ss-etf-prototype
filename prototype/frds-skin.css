@@ -448,3 +448,40 @@
 /* статичный кадр из макета — пока видео не пошло; в Safari/iOS (WebM без прозрачности) видео убирается */
 .nb-hxv.on{background:none}
 .nb-hxv video{position:absolute;left:0;top:-90.6px;width:381px;height:auto;display:block}
+
+/* ===== 01.12 · «Счёт открывается» — вариант A: 3D-щит, кольцо, шаги. Тайминг под 5,2 с до перехода на главную клиента ===== */
+.nb3d{position:relative;width:200px;height:200px;margin:2px auto 4px;perspective:600px}
+.nb3d-halo{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(160,200,255,.55),rgba(160,200,255,0));animation:nb3br 2.4s ease-in-out infinite,nb3hg .6s 4.4s both}
+.nb3d-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nb3d-ring .arc{stroke-dasharray:60 240;transform-origin:50% 50%;animation:nb3sp 1.6s linear infinite,nb3out .3s 4.4s both}
+.nb3d-ring .fin{stroke-dasharray:300;stroke-dashoffset:300;transform-origin:50% 50%;rotate:-90deg;animation:nb3fin .7s 4.4s cubic-bezier(.3,.7,.2,1) both}
+.nb3d-sh{position:absolute;left:50%;top:50%;width:96px;height:108px;margin:-54px 0 0 -48px;transform-style:preserve-3d;animation:nb3sw 4.2s ease-in-out infinite}
+.nb3d-sh .lay{position:absolute;inset:0}.nb3d-sh .lay svg{width:100%;height:100%;display:block}
+.nb3d-sh .face{filter:drop-shadow(0 8px 16px rgba(0,20,80,.45))}
+.nb3d-sh .chk{stroke-dasharray:40;stroke-dashoffset:40;animation:nb3chk .6s 4.6s both}
+.nb3d-sh .spark{overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 88 18v30c0 25-16 41-38 50C28 89 12 73 12 48V18Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 88 18v30c0 25-16 41-38 50C28 89 12 73 12 48V18Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.nb3d-sh .spark::after{content:"";position:absolute;top:-30%;bottom:-30%;width:40%;left:-60%;rotate:20deg;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:nb3sh 2.8s ease-in-out infinite}
+.nb3-sw{display:grid}.nb3-sw>*{grid-area:1/1}
+.nb3-sw .s1{animation:nb3o .5s 4.4s both}.nb3-sw .s2{opacity:0;animation:nb3i .5s 4.5s both}
+.nb3-steps{margin:20px 0 4px;border-radius:24px;padding:4px 18px;text-align:left;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.nb3-st{display:flex;align-items:center;gap:12px;padding:13px 0;font-size:15px;line-height:20px;color:rgba(255,255,255,.55);animation:nb3on .3s calc(var(--i) * 1.3s + .2s) both}
+.nb3-st+.nb3-st{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.nb3-st i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
+  animation:nb3pl 1s calc(var(--i) * 1.3s + .2s) 1 both,nb3ok .3s calc(var(--i) * 1.3s + 1.3s) both}
+.nb3-st i svg{opacity:0;scale:.4;animation:nb3ck .3s calc(var(--i) * 1.3s + 1.3s) both}
+@keyframes nb3sp{to{rotate:360deg}}
+@keyframes nb3out{to{opacity:0}}
+@keyframes nb3fin{to{stroke-dashoffset:0}}
+@keyframes nb3br{50%{scale:1.08;opacity:.75}}
+@keyframes nb3hg{to{background:radial-gradient(closest-side,rgba(125,240,163,.55),rgba(125,240,163,0))}}
+@keyframes nb3sw{0%,100%{transform:rotateY(-22deg) rotateX(6deg)}50%{transform:rotateY(22deg) rotateX(-4deg)}}
+@keyframes nb3sh{0%,40%{left:-60%}75%,100%{left:120%}}
+@keyframes nb3chk{to{stroke-dashoffset:0}}
+@keyframes nb3o{to{opacity:0;translate:0 -6px}}
+@keyframes nb3i{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes nb3on{to{color:#fff}}
+@keyframes nb3pl{0%{box-shadow:inset 0 0 0 2px #fff,0 0 0 0 rgba(255,255,255,.25)}100%{box-shadow:inset 0 0 0 2px #fff,0 0 0 8px rgba(255,255,255,0)}}
+@keyframes nb3ok{to{background:#4ebc73;box-shadow:none}}
+@keyframes nb3ck{to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.nb3d *,.nb3d-halo,.nb3d-sh{animation-duration:.001s!important;animation-iteration-count:1!important}}

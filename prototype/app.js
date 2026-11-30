@@ -3555,6 +3555,13 @@
   const nbTotal=()=>(NBM.st==='open'&&NBM.otc?NBM.otc.a:0)+(NBM.gift?10:0);
   const nbInv=()=>NBM.st==='open'&&NBM.otc?NBM.otc.a:0;
   const nbDayS=()=>{ const g=NBM.gift?10:0, b=nbInv(); return '+'+fmt2(g)+' ('+(g?'+'+dec(b?g/b*100:100,0):'0')+' %)'; };
+  // «Счёт открывается» — вариант A (концепт concepts/account-opening.html): 3D-щит из слоёв, кольцо, блик; анимации на CSS (frds-skin.css, .nb3d)
+  const NB3SH='M50 4 88 18v30c0 25-16 41-38 50C28 89 12 73 12 48V18Z';
+  const NB3D=()=>{ let l=''; for(let i=10;i>=1;i--) l+='<div class="lay" style="transform:translateZ('+(-i*2)+'px)"><svg viewBox="0 0 100 100"><path d="'+NB3SH+'" fill="hsl(222 70% '+(30+i)+'%)"/></svg></div>';
+    return '<div class="nb3d" aria-hidden="true"><i class="nb3d-halo"></i><svg class="nb3d-ring" viewBox="0 0 100 100"><defs><linearGradient id="nb3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fc2ff" stop-opacity=".2"/></linearGradient></defs>'+
+      '<circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6"/><circle class="arc" cx="50" cy="50" r="47" fill="none" stroke="url(#nb3g)" stroke-width="2.6" stroke-linecap="round" pathLength="300"/><circle class="fin" cx="50" cy="50" r="47" fill="none" stroke="#7df0a3" stroke-width="2.6" stroke-linecap="round" pathLength="300"/></svg>'+
+      '<div class="nb3d-sh">'+l+'<div class="lay face"><svg viewBox="0 0 100 100"><defs><linearGradient id="nb3f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4ecff"/><stop offset="1" stop-color="#a9c0ff"/></linearGradient></defs><path d="'+NB3SH+'" fill="url(#nb3f)"/><path d="M50 10 82 22v26c0 21-13 35-32 43" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>'+
+      '<path class="chk" pathLength="40" d="m33 50 11 11 24-24" fill="none" stroke="#2d5be3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lay spark"></div></div></div>'; };
   function nbHero(){ const s=NBM.st;
     if(s==='new') return '<h1 class="nb-h1">Откройте брокерский счёт и&nbsp;инвестируйте</h1>'+
       '<p class="nb-p">Сделайте первый шаг к финансовым целям и инвестируйте</p>'+
@@ -3564,8 +3571,10 @@
       '<h1 class="nb-h1">Откройте счёт — и&nbsp;акция ваша</h1>'+
       '<p class="nb-p">Заявку исполним сразу после открытия. Не успеете за 14 дней — вернём деньги на карту</p>'+nbOrd('ждёт счёт')+
       '<button class="nb-go" data-nbopen>Открыть брокерский счёт</button>';
-    if(s==='opening') return '<div class="nb-spin"><svg class="rg" width="140" height="140" viewBox="0 0 140 140"><defs><linearGradient id="nbSg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9FD4FF"/></linearGradient></defs><circle cx="70" cy="70" r="62" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle class="ar" cx="70" cy="70" r="62" fill="none" stroke="url(#nbSg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="100 290"/></svg><span class="sh"><i class="sgl"></i>'+NBSH+'</span></div>'+
-      '<h1 class="nb-h1">Счёт открывается…</h1><p class="nb-p">Проверяем данные — обычно пару минут. Пришлём уведомление</p>'+
+    if(s==='opening') return NB3D()+
+      '<div class="nb3-sw"><h1 class="nb-h1 s1">Счёт открывается…</h1><h1 class="nb-h1 s2">Счёт открыт</h1></div>'+
+      '<div class="nb3-sw"><p class="nb-p s1">Проверяем данные — обычно пару минут. Пришлём уведомление</p><p class="nb-p s2">Можно пополнить счёт и купить первую бумагу</p></div>'+
+      '<div class="nb3-steps">'+['Проверяем паспорт','Сверяем анкету','Открываем брокерский счёт'].map((t,i)=>'<div class="nb3-st" style="--i:'+i+'"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>'+t+'</span></div>').join('')+'</div>'+
       ''+(NBM.otc?nbOrd('исполним после открытия'):'');
     // opened: exactly the client hero — total, «свободно для торговли», day result, chart, period switch
     return '<div class="hm-tot"><div class="l">Всего на счёте</div><div class="v" id="nbTot">'+fmt2(nbTotal())+'</div>'+
