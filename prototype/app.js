@@ -4589,6 +4589,61 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
   { const d0=anDraw; anDraw=function(r){ d0(r); document.querySelectorAll('#anSvg path[stroke-dasharray="4 3"],#anSvg path[stroke-dasharray="1.5 4"]').forEach(p=>p.remove()); }; }
   Object.assign(window.__R10={},{order:r10Order,buy:r10Buy,pf:r10Pf,dbg:()=>({XT,XHQ,OLDC,XSPENT,BASE_TOT,cash:LIN.cash,FRESH})});
 
+  // ── 30.11 · счета Global / KASE / TFOS: переключатель «Выберите счёт», главная под каждый счёт, денежные средства, пополнение (Figma 15081:166659, 15091:173436) ──
+  (()=>{
+    const CHV='<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const INF='<svg class="acx-i" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5.2" r=".8" fill="currentColor"/></svg>';
+    const XB='<button class="acx-x" id="acxX" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
+    const AX={
+      gl:{lb:'GL 789099',n:'GL-789099',s:'Глобальный · торговый счёт',b:'$11 200,52',i:'GL'},
+      kz:{lb:'KZ 854212',n:'KZ-854212',s:'Торговый счёт · KASE',b:'421 032,42 ₸',i:'KZ',tot:'₸67 227,37',cash:'₸2 629,76',
+        cs:[['Денежные средства','₸2 629,76'],['KZT','1 629,32 ₸'],['EUR','0,00 €'],['USD','2,52 $']]},
+      za:{lb:'ZA-757800',n:'ZA-757800',s:'Торговый счёт · TFOS',b:'123 090,76 ₸',i:'ZA',tot:'$12 242,12',cash:'$199,52',
+        cs:[['Денежные средства','$199,52'],['KZT','12 002,12 ₸'],['RUB','0,00 ₽'],['USD','0,00 $']]}};
+    let ACC='gl';
+    const H=$('scrHome'), tot=$('hmTot'), wrap=tot.parentNode;
+    // hero: сумма выбранного счёта, плашка «Денежные средства» (KASE), стеклянная карточка (TFOS)
+    wrap.insertAdjacentHTML('beforeend','<div class="v acx-tot" id="acxTot"></div>'+
+      '<button class="hm-free acx-cash" id="acxCash">Денежные средства <b></b>'+CHV+'</button>'+
+      '<div class="acx-card" id="acxCard"><div class="r"><span>Ценные бумаги '+INF+'</span><b>$519,40</b></div><div class="r"><span>За 1 неделю '+INF+'</span><b class="dn">−52,73 $ (0,02 %)</b></div>'+
+      '<button class="r" id="acxCardC"><span>Денежные средства</span>'+CHV+'</button></div>');
+    tot.after($('acxTot'));
+    // портфель KASE
+    const lgI=k=>'<span class="lg acx-lg"><img src="media/lg-'+k+'.png" alt=""></span>';
+    const CHD='<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 9.5l6 6 6-6" stroke="#C7C7CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const row=(k,t,s,v,d,up)=>'<button class="pf-row" data-acxt="'+t+'">'+lgI(k)+'<span class="m"><span class="t">'+t+'</span><span class="s">'+s+'</span></span><span class="r"><span class="t">'+v+'</span><span class="s '+(up?'up':'dn')+'">'+d+'</span></span></button>';
+    $('pfSecs').insertAdjacentHTML('afterend','<div id="acxPf">'+
+      '<div class="pf-sec open"><button class="pf-sh" data-acxs><span><span class="k">Акции</span><span class="v">₸67 227,37<small class="up">+$940,48 (+11,35 %) за день</small></span></span>'+CHD+'</button><div class="pf-bd"><div>'+
+        row('aira','AIRA','4 шт. по 152,00 ₸','609,96','−23,04 ₸ −3,6 %',0)+row('kzto','KZTO','10 шт. по 329,60 ₸','3 296,00','+264,00 ₸ +8,7 %',1)+'</div></div></div>'+
+      '<div class="pf-sec"><button class="pf-sh" data-acxs><span><span class="k">Облигации</span><span class="v">$400,00<small class="up">+3,6 % за день</small></span></span>'+CHD+'</button><div class="pf-bd"><div></div></div></div></div>');
+    $('acxPf').addEventListener('click',e=>{ const h=e.target.closest('[data-acxs]'); if(h){ h.parentNode.classList.toggle('open'); return; } const r=e.target.closest('[data-acxt]'); if(r) toast(r.dataset.acxt+' · карточка бумаги KASE — в следующей итерации'); });
+    const pf=$('pfBlk'), br=pf.previousElementSibling;
+    const cashSheet=()=>{ const a=AX[ACC]; openSheet('<div class="acx-shh">'+XB+'<h3>Денежные средства</h3></div>'+
+      '<div class="acx-cs">'+a.cs.map(([k,v])=>'<div class="r"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>','acx'); $('acxX').onclick=closeSheet; };
+    $('acxCash').onclick=cashSheet; $('acxCardC').onclick=cashSheet;
+    function setAcc(k){ ACC=k; const a=AX[k];
+      H.classList.remove('acx-kz','acx-za'); if(k!=='gl') H.classList.add('acx-'+k);
+      [$('hmAcc'),$('hmAccT')&&$('hmAccT').querySelector('.a')].forEach(el=>{ if(el) el.innerHTML=a.lb+CHV; });
+      if(k!=='gl'){ $('acxTot').textContent=a.tot; $('acxCash').querySelector('b').textContent=a.cash; }
+      // блоки ниже портфеля: KASE — ничего, TFOS — только «Новости»
+      if(k==='kz') br.appendChild(pf); else br.after(pf);
+      let n=br.nextElementSibling; while(n){ if(n!==pf) n.classList.toggle('acx-h',k==='kz'||(k==='za'&&n.id!=='hmNews')); n=n.nextElementSibling; }
+      const sc=$('hmScroll'); if(sc) sc.scrollTop=0; }
+    // шапка при скролле — сумма выбранного счёта
+    $('hmScroll').addEventListener('scroll',()=>{ if(ACC==='gl') return; const v=$('hmTopV'), d=$('hmTopD'); if(v) v.textContent=AX[ACC].tot; if(d) d.innerHTML='Денежные средства <b>'+AX[ACC].cash+'</b>'; },{passive:true});
+    $('hmAcc').onclick=()=>{ if(FRESH){ toast('Сначала откройте брокерский счёт'); return; }
+      openSheet('<div class="acx-shh">'+XB+'<h3>Выберите счёт</h3></div><div class="acx-al">'+
+        Object.keys(AX).map(id=>{ const a=AX[id]; return '<button class="acx-ar'+(id===ACC?' sel':'')+'" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+a.s+'</small></span><span class="v">'+a.b+'</span></button>'; }).join('')+'</div>','acx');
+      $('acxX').onclick=closeSheet;
+      sheet.querySelectorAll('[data-acx]').forEach(b=>b.onclick=()=>{ sheet.querySelectorAll('.acx-ar').forEach(x=>x.classList.toggle('sel',x===b)); setTimeout(()=>{ closeSheet(); setAcc(b.dataset.acx); },180); }); };
+    // «Пополнить» на KASE / TFOS — сразу на выбранный счёт
+    window.addEventListener('click',e=>{ if(ACC==='gl') return; const b=e.target.closest('#scrHome .hm-acts .hm-act'); if(!b) return; e.stopPropagation(); e.preventDefault();
+      if(window.__DS) window.__DS.open('dep',{to:ACC}); else toast('Пополнение '+AX[ACC].n); },true);
+    // смена «Новичок | Клиент» — обратно на Global
+    document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b&&/^(Новичок|Клиент)$/.test(b.textContent.trim())&&ACC!=='gl') setAcc('gl'); },true);
+    window.__ACX={setAcc,get ACC(){return ACC;}};
+  })();
+
   // ── FR DS integration hook (Вывод, D-счёт, тесты) ──
   window.__P={$:$,dev,setSide,goHome,goStock,goOrder,goConfirm,goBack,goKind,goLt,stoClose,nboFinish,nbMode,scGo,openSheet,closeSheet,toast,syncStatus,
     get NBM(){return NBM;}};
