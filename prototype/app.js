@@ -4656,6 +4656,9 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       if(window.__DS) window.__DS.open('dep',{to:ACC}); else toast('Пополнение '+AX[ACC].n); },true);
     // смена «Новичок | Клиент» — обратно на Global
     document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b&&/^(Новичок|Клиент)$/.test(b.textContent.trim())&&ACC!=='gl') setAcc('gl'); },true);
+    /* 01.12 · у счетов KASE и TFOS аналитики нет: в «Моём портфеле» проваливаться некуда — работают только раскрытие/сворачивание разделов */
+    window.addEventListener('click',e=>{ if(ACC==='gl') return; const pf=e.target.closest('#pfBlk'); if(!pf) return;
+      if(e.target.closest('[data-sec],[data-acxs]')) return; e.stopImmediatePropagation(); e.preventDefault(); },true);
     window.__ACX={setAcc,get ACC(){return ACC;}};
   })();
 

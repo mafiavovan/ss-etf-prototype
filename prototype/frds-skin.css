@@ -575,3 +575,7 @@
 .hid-c.hid-v2 .hid-kr{display:flex;align-items:center;gap:6px;margin-top:2px}
 .hid-c.hid-v2 .hid-kr .hid-k{margin-top:0}
 .hid-c.hid-v2 .hid-lg{width:24px;height:24px;border-radius:999px;background:#fff;object-fit:cover;flex:none}
+
+/* 01.12 · KASE / TFOS: без аналитики — нет стрелки у «Мой портфель», строки бумаг не нажимаются */
+#scrHome.acx-kz #pfBlk .hm-h button,#scrHome.acx-za #pfBlk .hm-h button{display:none!important}
+#scrHome.acx-kz #pfBlk [data-acxt],#scrHome.acx-za #pfSecs .pf-sec>*:not(.pf-sh),#scrHome.acx-za #pfBlk .pf-an{cursor:default}
