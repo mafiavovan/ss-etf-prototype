@@ -579,3 +579,20 @@
 /* 01.12 · KASE / TFOS: без аналитики — нет стрелки у «Мой портфель», строки бумаг не нажимаются */
 #scrHome.acx-kz #pfBlk .hm-h button,#scrHome.acx-za #pfBlk .hm-h button{display:none!important}
 #scrHome.acx-kz #pfBlk [data-acxt],#scrHome.acx-za #pfSecs .pf-sec>*:not(.pf-sh),#scrHome.acx-za #pfBlk .pf-an{cursor:default}
+/* 02.12 · «Аналитика Freedom» на главной — Figma 15402:82111 (скрин 2) */
+#device .haf-h small{color:var(--Text-Base-Tertiary,#636366)}
+#device .haf-all{height:34px;padding:0 8px 0 12px;font-size:13px;line-height:18px;font-weight:500}
+#device .haf2{gap:16px;padding-top:12px}
+#device .haf2 .haf-c.af2{gap:0;padding:16px 16px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+#device .haf2 .haf-c.af2:active{transform:scale(.98)}
+#device .af2-h{display:flex;align-items:center;gap:12px}
+#device .af2-lg{flex:none;width:40px;height:40px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--Border-Base-Default,#EAECED)}
+#device .af2-lg img{width:100%;height:100%;object-fit:cover;display:block}
+#device .af2-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+#device .af2-tx small{font-size:14px;line-height:20px;color:var(--Text-Base-Secondary,#3A3A3C)}
+#device .af2-tx b{font-size:22px;line-height:28px;font-weight:600;color:var(--Text-Base-Primary,#0F0F0F);font-variant-numeric:tabular-nums}
+#device .af2-ch{margin-top:4px;font-size:13px;line-height:18px;color:var(--Text-Base-Tertiary,#636366);white-space:nowrap}
+#device .af2-ch b{font-weight:500;color:var(--Text-Notice-Success,#3B8F57)}
+#device .af2-dv{display:block;height:1px;margin:12px 0 8px;background:var(--Border-Base-Default,#EAECED)}
+#device .af2-t{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#device .af2-d{margin:0;font-size:14px;line-height:20px;color:var(--Text-Base-Secondary,#3A3A3C);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

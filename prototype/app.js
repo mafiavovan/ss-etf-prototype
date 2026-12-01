@@ -4483,7 +4483,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
   // ── главная: блок «Аналитика Freedom» (обзор рынка + инвестидеи) — и у клиента, и у новичка ──
   // карточки — как в Figma (витрина 14616:22956): белые, иконка/логотип, заголовок в 2 строки, теги, цель с прогрессом, автор, «Подробнее» + колокольчик
   { const DOC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><mask id="hafDocM" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="3" y="1" width="17" height="21"><path d="M13.95 2.02H15.36C15.73 2.03 16.09 2.17 16.36 2.43L19.51 5.59C19.77 5.86 19.92 6.21 19.92 6.58V8.00H15.94C15.41 8.00 14.90 7.79 14.53 7.41C14.16 7.04 13.95 6.53 13.95 6.01V2.02Z" fill="url(#hafDocG)"/><path d="M15.94 8.00C15.41 8.00 14.91 7.79 14.53 7.41C14.16 7.04 13.95 6.53 13.95 6.01V2.02H8.77C7.71 1.91 6.64 2.02 5.63 2.34C5.06 2.63 4.61 3.09 4.32 3.66C3.99 4.67 3.87 5.74 3.99 6.80V17.15C3.87 18.21 3.99 19.29 4.32 20.30C4.61 20.86 5.07 21.31 5.63 21.60C6.64 21.94 7.71 22.05 8.77 21.93H15.14C16.20 22.05 17.28 21.94 18.29 21.60C18.85 21.32 19.31 20.86 19.59 20.30C19.930 19.29 20.04 18.21 19.92 17.15V8.00H15.94ZM11.96 17.95H8.97C8.71 17.95 8.45 17.85 8.27 17.66C8.08 17.47 7.98 17.22 7.98 16.96C7.98 16.69 8.08 16.44 8.27 16.25C8.45 16.07 8.71 15.96 8.97 15.96H11.96C12.22 15.96 12.48 16.07 12.66 16.25C12.85 16.44 12.95 16.69 12.95 16.96C12.95 17.22 12.85 17.47 12.66 17.66C12.48 17.85 12.22 17.95 11.96 17.95ZM14.94 13.97H8.97C8.71 13.970 8.45 13.86 8.27 13.68C8.08 13.49 7.98 13.24 7.98 12.97C7.98 12.71 8.08 12.46 8.27 12.27C8.45 12.08 8.71 11.98 8.97 11.98H14.94C15.21 11.98 15.46 12.08 15.65 12.27C15.83 12.46 15.94 12.71 15.94 12.97C15.94 13.24 15.83 13.49 15.65 13.68C15.46 13.86 15.21 13.97 14.94 13.97Z" fill="white"/></mask><g mask="url(#hafDocM)"><rect width="24" height="24" fill="currentColor"/></g><defs><linearGradient id="hafDocG" x1="13.95" y1="8.47" x2="17.93" y2="3.99" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity="0.4"/><stop offset="1" stop-color="white"/></linearGradient></defs></svg>';
-    const LG={pltr:'media/img-eab4c066fe.svg',nvda:'media/img-581c6a9bf9.png',aapl:'media/img-5c8ddce874.png'};
+    const LG={pltr:'media/img-eab4c066fe.svg',nvda:'media/img-581c6a9bf9.png',aapl:'media/img-5c8ddce874.png'}, LG2={nvda:'media/img-581c6a9bf9.png',aapl:'media/img-5c8ddce874.png',amzn:'media/img-3c0bfe9ec7.png'};
     const TG={'Покупать':'g','Держать':'b','В работе':'b','Риск высокий':'o','Риск средний':'y'};
     const AFI=[{k:'pltr',i:0,co:'Palantir Technologies · PLTR',t:'Триумф суверенного ИИ и коммерческая экспансия Palantir',tags:['Покупать','В работе','Риск высокий'],g:230,p:'+17,9 %',pr:19,au:'Алмас Альмаганбетов · 19 окт'},
       {k:'nvda',i:1,co:'NVIDIA Corp · NVDA',t:'Дата-центры тянут выручку: суперцикл спроса на ускорители',tags:['Держать','Риск средний'],g:220,p:'+14,6 %',pr:6,au:'Айгерим Сапарова · 12 окт'},
@@ -4491,22 +4491,23 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
     const BELL='<button class="haf-bell" data-haf-bell aria-label="Уведомления">'+nvI('bell',20,2)+'</button>';
     const foot=(au,attr)=>'<span class="haf-au">'+au+'</span><span class="haf-bt"><button class="haf-more" '+attr+'>Подробнее</button>'+BELL+'</span>';
     const b=document.createElement('div'); b.className='hm-blk haf'; b.id='hmAnF';
+    // 02.12 · Figma 15402:82111 — карточки 300 px: логотип 40, «Компания · ТИКЕР», цена Title 22, изменение за 3 месяца, разделитель, заголовок и текст обзора
+    const AF2=[['nvda','NVIDIA Inc.',22.91,'Направление торгам задаёт NVIDIA','Главным событием дня станет отчёт NVIDIA (NVDA), который выйдет после закрытия, в 16:20 по восточному времени (ET). Это первая публикация после отставки Дженсена Хуанга.'],
+      ['aapl','Apple Inc.',3.91,'Направление торгам задаёт Apple','Главным событием дня станет отчёт Apple (AAPL), который выйдет после закрытия, в 16:20 по восточному времени (ET). Сервисы впервые дали больше четверти выручки.'],
+      ['amzn','Amazon Inc.',2.13,'Направление торгам задаёт Amazon','Главным событием дня станет отчёт Amazon (AMZN), который выйдет после закрытия, в 16:20 по восточному времени (ET). Рынок ждёт ускорения AWS.']];
+    const m2=v=>Math.abs(v).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
     b.innerHTML='<div class="haf-h"><span><b>Аналитика Freedom</b><small>Обзоры рынка и инвестидеи наших аналитиков</small></span><button class="haf-all" data-hid-all>Все<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'+
-      '<div class="haf-row">'+
-        '<div class="haf-c"><div class="haf-hd" data-haf-news><span class="haf-ic">'+DOC+'</span><span class="haf-tx"><small>Обзор рынка</small><b>Направление торгам задаёт NVIDIA</b></span></div>'+
-          '<p class="haf-d">Главным событием дня станет отчёт NVIDIA (NVDA), который выйдет после закрытия, в 16:20 по восточному времени (ET). Это первая публикация после отставки Дженсена Хуанга.</p>'+foot('Михаил Денисламов и ещё 1 · 17 ноя','data-haf-news')+'</div>'+
-        AFI.map(x=>'<div class="haf-c"><div class="haf-hd" data-hid="'+x.i+'"><span class="haf-lg"><img src="'+LG[x.k]+'" alt=""></span><span class="haf-tx"><small>'+x.co+'</small><b>'+x.t+'</b></span></div>'+
-          '<span class="haf-tags">'+x.tags.map(t=>'<i class="haf-tag '+TG[t]+'">'+t+'</i>').join('')+'</span>'+
-          '<span class="haf-g"><span>Цель $'+x.g+'</span><span class="up">'+x.p+' к входу</span></span><i class="haf-p"><b style="width:'+x.pr+'%"></b></i>'+foot(x.au,'data-hid="'+x.i+'"')+'</div>').join('')+
-      '</div>';
+      '<div class="haf-row haf2">'+AF2.map(([k,n,pc,t,d])=>{ const p=TK[k].p, ch=p-p/(1+pc/100);
+        return '<div class="haf-c af2" role="button" tabindex="0" data-ist="'+k+'"><div class="af2-h"><span class="af2-lg"><img src="'+LG2[k]+'" alt=""></span><span class="af2-tx"><small>'+n+' · '+TK[k].t+'</small><b>$'+m2(p)+'</b></span></div>'+
+          '<span class="af2-ch"><b>+'+m2(ch)+' (+'+pc.toFixed(2).replace('.',',')+' %)</b> за 3 месяца</span><i class="af2-dv"></i><b class="af2-t">'+t+'</b><p class="af2-d">'+d+'</p></div>'; }).join('')+'</div>';
     const place=()=>{ const nb=dev.classList.contains('nb'), cat=$('nbCat'), pm=$('pmHB');
       if(nb&&cat){ if(b.previousElementSibling!==cat) cat.after(b); } else if(pm){ if(b.nextElementSibling!==pm) pm.before(b); } };
     place(); new MutationObserver(place).observe(dev,{attributes:true,attributeFilter:['class']});
-    b.addEventListener('click',e=>{ if(e.target.closest('[data-haf-news]')){ e.stopPropagation(); dsOpen('news'); return; }
+    b.addEventListener('click',e=>{ const ic=e.target.closest('[data-ist]'); if(ic){ e.stopPropagation(); dsOpen('ist',{k:ic.dataset.ist}); return; } if(e.target.closest('[data-haf-news]')){ e.stopPropagation(); dsOpen('news'); return; }
       if(e.target.closest('[data-haf-bell]')){ e.stopPropagation(); if(dev.classList.contains('nb')&&window.__DS) window.__DS.open('noacc'); else toast('Уведомления о новых материалах включены'); } }); }
 
   document.addEventListener('click',e=>{ const a=e.target.closest('[data-hid-all]'); if(a){ e.stopImmediatePropagation(); const tb=document.querySelectorAll('#tabs>button')[3]; if(tb) tb.click(); return; }
-    const c=e.target.closest('[data-hid]'); if(c){ e.stopImmediatePropagation(); dsOpen('idea',{i:+c.dataset.hid}); } },true);
+    const c=e.target.closest('[data-hid]'); if(c){ e.stopImmediatePropagation(); dsOpen('ist',{k:(['pltr','nvda','aapl'])[+c.dataset.hid]||'aapl',tab:1}); } },true);
 
   // ── аналитика портфеля: график как на главной (живой), прогноз на год справа от легенды, слайдер и режим рынка ──
   { const jr=rng(91), w=[0]; for(let i=1;i<AN_N;i++) w.push(w[i-1]+(jr()-.5)*2+(jr()<.06?(jr()-.5)*7:0));
@@ -4573,14 +4574,21 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
     bindCp();
     $('cpB').addEventListener('click',e=>{ const b=e.target.closest('[data-cpi]'); if(!b) return; cpI=+b.dataset.cpi; $('cpB').innerHTML=cpBody(); bindCp(); });
     // макет 12.1: «Сравнение доходности» — отдельной карточкой, «Бизнес / Цена / Режим рынка» — одна карточка с табами (вместо карусели)
-    { const car=$('anSl'), cards=[...car.children], cmp=cards[0], P=cards.slice(1), L=['Бизнес','Цена','Режим рынка'];
+    { const car=$('anSl'), cards=[...car.children], cmp=cards[0], P=cards.slice(1), L=['Факторы','Бизнес','Цена','Обзор']; /* 02.12 · Figma 12.1: блок с табами «Факторы · Бизнес · Цена · Обзор» */
       cmp.classList.remove('an-s'); cmp.classList.add('an-cmp'); sl.before(cmp);
       const tb=document.createElement('div'); tb.className='an-card an-tabs';
-      tb.innerHTML='<div class="sx an-tsg" id="anTab" style="--n:3;--i:0"><span class="pl"></span>'+L.map(l=>'<button>'+l+'</button>').join('')+'</div>';
-      P.forEach((c,i)=>{ const h=c.querySelector(':scope>h3'); if(h&&i<2) h.remove(); if(i===2){ const h2=c.querySelector(':scope>h3'); if(h2) h2.remove(); } const pn=document.createElement('div'); pn.className='an-tp'+(c.classList.contains('an-mk2')?' an-mk2':''); pn.hidden=i>0; while(c.firstChild) pn.appendChild(c.firstChild); tb.appendChild(pn); });
+      tb.innerHTML='<div class="sx an-tsg" id="anTab" style="--n:4;--i:0"><span class="pl"></span>'+L.map(l=>'<button>'+l+'</button>').join('')+'</div><div class="an-tp an-fac"></div>';
+      P.forEach((c,i)=>{ const h=c.querySelector(':scope>h3'); if(h&&i<2) h.remove(); if(i===2){ const h2=c.querySelector(':scope>h3'); if(h2) h2.remove(); } const pn=document.createElement('div'); pn.className='an-tp'+(c.classList.contains('an-mk2')?' an-mk2':''); pn.hidden=true; while(c.firstChild) pn.appendChild(c.firstChild); tb.appendChild(pn); });
       sl.replaceWith(tb);
       // «Бизнес» и «Цена» — новый формат «Профиля портфеля» (12.1): круги долей по критериям, шкалы с бумагами; строки открывают шторки
-      const pn=tb.querySelectorAll('.an-tp');
+      const pn=[...tb.querySelectorAll('.an-tp')].slice(1), fac=tb.querySelector('.an-fac');
+      // «Факторы» (02.12, Figma 15356:5910 → Progress Bar FR-T): балл 0–100, изменение за период, белая риска — медиана
+      { const FN=['Рост','Стоимость','Качество','Низкая волатильность'], FV=[33,65,90,90], FM=[33,33,33,68], FD=[[8,7,0,0],[12,-4,2,0],[15,-9,5,-3]];
+        const rows=p=>FV.map((v,i)=>{ const x=FD[p][i]; return '<div class="fz-r"><div class="fz-l"><span class="t">'+FN[i]+'</span><b>'+v+'</b><span class="d '+(x>0?'up':x<0?'dn':'z')+'">'+(x>0?'▲ '+x:x<0?'▼ '+(-x):'0')+'</span></div><i class="fz-b"><b class="'+(v>=80?'g':'')+'" style="width:'+v+'%"></b><em style="left:'+FM[i]+'%"></em></i></div>'; }).join('');
+        fac.innerHTML='<p class="pfz-s">Стиль: Качество и низкая волатильность</p><span class="pfz-tg">Демонстрационные данные</span><div class="fz-rs">'+rows(0)+'</div>'+
+          '<div class="sx an-tsg fz-per" style="--n:3;--i:0"><span class="pl"></span><button>1 мес</button><button>3 мес</button><button>6 мес</button></div>'+
+          '<p class="pfz-ds">Оценка модели от 0 до 100 среди компаний схожей капитализации, шкала неравномерная. Белая риска — медиана. Срез 15.11.2026, обновляется раз в неделю.</p>';
+        seg(fac.querySelector('.fz-per'),i=>{ fac.querySelector('.fz-rs').innerHTML=rows(i); }); }
       const CH16='<svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       // Title · L · Type=Button (Ghost S); List Item · Compact + Arrow; Progress Bar · S — по метрикам и токенам FR-T
       const TTL=(t,btn,at)=>'<div class="pfz-ttl"><span class="t">'+t+'</span><button class="pfz-gh" '+(at||'')+'>'+btn+CH16+'</button></div>';
@@ -4596,7 +4604,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
         '<p class="pfz-fn">Динамика — по 90 % портфеля (без QQQ и AGG); колебания — по всему портфелю</p><p class="pfz-ds">Описывает прошлое и текущее состояние. Не прогноз и не рекомендация.</p>';
       // строки «Бизнеса» → шторка критерия; блоки «Колебания цены» и «Динамика цены» → свои шторки
       tb.addEventListener('click',e=>{ const r=e.target.closest('[data-pfbz]'); if(r){ dsOpen('pfbz',{i:+r.dataset.pfbz}); return; } if(e.target.closest('[data-pfvol]')){ dsOpen('pfvol'); return; } if(e.target.closest('[data-pfdyn]')) dsOpen('pfdyn'); });
-      seg($('anTab'),i=>{ tb.querySelectorAll('.an-tp').forEach((p,j)=>p.hidden=j!==i); }); }
+      const tps=[fac,...pn]; tps.forEach((p,j)=>p.hidden=j>0); seg($('anTab'),i=>{ tps.forEach((p,j)=>p.hidden=j!==i); }); }
   } }
   { const mv=[...document.querySelectorAll('#scrAn .an-card')].find(c=>/Движение денег/.test(c.textContent)); if(mv){ mv.classList.add('mv10');
     const t=mv.querySelector('.mr.tot .k'); if(t) t.innerHTML='Портфель сейчас'; } }

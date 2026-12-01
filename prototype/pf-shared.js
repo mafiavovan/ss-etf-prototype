@@ -30,3 +30,11 @@ function pfzRadar(v){ const cx = 163, cy = 108, R = 64, ang = i => -Math.PI / 2 
   const lab = [['Цена бизнеса', cx, cy - R - 12, 'middle'], ['Прогноз|роста', cx + R + 14, cy - 28, 'start'], ['Прошлые|результаты', cx + R * .62 + 10, cy + R * .85 + 6, 'start'], ['Финансовая|устойчивость', cx - R * .62 - 10, cy + R * .85 + 6, 'end'], ['Дивиденды', cx - R - 14, cy - 22, 'end']];
   return '<svg class="pfz-rd" viewBox="0 0 326 216" width="100%"><g class="pfz-rg">' + [1, .66, .33].map(k => '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * k).toFixed(1) + '"/>').join('') + [0, 1, 2, 3, 4].map(i => '<line x1="' + cx + '" y1="' + cy + '" x2="' + P(i, R)[0].toFixed(1) + '" y2="' + P(i, R)[1].toFixed(1) + '"/>').join('') + '</g><path d="' + d + 'Z" class="pfz-ra"/>' +
     lab.map(([t, x, y, a]) => '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" class="pfz-rt">' + t.split('|').map((q, j) => '<tspan x="' + x + '" dy="' + (j ? 15 : 0) + '">' + q + '</tspan>').join('') + '</text>').join('') + '</svg>'; }
+/* 02.12 · Прогресс-бар «Сравнение» (Figma 15415:84987): плашка значения над маркером, дорожка 8 px, заливка Bg/Brand/Disabled
+   между маркером и медианой, риска медианы 2×20 по центру, ниже — «середина …». Заменяет сегментную шкалу. */
+function cmpBar(pos, tag, mid, midL){ var p = Math.max(0, Math.min(100, pos)), lo = Math.min(p, 50), hi = Math.max(p, 50), at = 'calc(9px + (100% - 18px) * ' + (p / 100).toFixed(4) + ')';
+  return '<div class="cmb">' + (tag ? '<div class="cmb-tg"><span class="cmb-tag" style="left:' + at + ';transform:translateX(-' + p.toFixed(1) + '%)">' + tag + '</span></div>' : '') +
+    '<div class="cmb-tr"><i class="cmb-ln"><i class="cmb-fl" style="left:' + lo + '%;width:' + (hi - lo) + '%"></i></i><em></em><b style="left:' + at + '"></b></div>' +
+    (mid ? '<div class="cmb-md"><span>' + (midL || 'середина сектора') + '</span><b>' + mid + '</b></div>' : '') + '</div>'; }
+/* сегментная шкала портфеля → новый формат (маркер «Портфель», медиана — как у рынка) */
+pfzScale = function(dot){ return cmpBar(dot, 'Портфель', '', ''); };

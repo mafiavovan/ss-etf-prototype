@@ -81,3 +81,27 @@
 .pfv-dot{display:block;width:12px;height:12px;border-radius:50%;background:var(--Bg-Brand-Default)}
 .pfz-sh .lslot:has(.pfv-dot){width:24px;height:24px}
 .pfv-st{display:flex;flex-direction:column;gap:4px;color:var(--Text-Base-Tertiary)}.pfv-st b{color:var(--Text-Base-Primary);font-weight:500}
+/* 02.12 · Прогресс-бар «Сравнение» (Figma 15415:84987) */
+.cmb{display:flex;flex-direction:column;gap:var(--Padding-S,8px);width:100%}
+.cmb-tg{position:relative;height:22px}
+.cmb-tag{position:absolute;top:0;white-space:nowrap;padding:2px 8px;border-radius:8px;background:var(--Bg-Brand-Default,#4EBC73);color:var(--Bg-Base-Container,#fff);font-size:13px;line-height:18px;font-weight:600}
+.cmb-tr{position:relative;height:20px}
+.cmb-ln{position:absolute;left:0;right:0;top:6px;height:8px;border-radius:9999px;background:var(--Bg-Neutral-Default,#EAECED);overflow:hidden}
+.cmb-fl{position:absolute;top:0;bottom:0;background:var(--Bg-Brand-Disabled,#B8E4C7)}
+.cmb-tr em{position:absolute;left:50%;top:0;width:2px;height:20px;margin-left:-1px;border-radius:1px;background:var(--Bg-Base-Inverse,#0F0F0F)}
+.cmb-tr>b{position:absolute;top:1px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--Bg-Brand-Default,#4EBC73);border:3px solid var(--Bg-Base-Container,#fff);box-shadow:0 2px 6px rgba(0,0,0,.16);box-sizing:border-box}
+.cmb-md{display:flex;justify-content:center;gap:4px;white-space:nowrap;font-size:14px;line-height:20px;font-weight:400}
+.cmb-md span{color:var(--Text-Base-Tertiary,#636366)}.cmb-md b{font-weight:700;color:var(--Text-Base-Primary,#0F0F0F)}
+/* шкала портфеля в новом формате — легенда «меньше / как у рынка / больше» больше не нужна */
+.pfz-lg{display:none!important}
+/* 02.12 · «Факторы» (Progress Bar FR-T: подпись + значение + изменение, линия S, белая риска медианы) */
+.fz-rs{display:flex;flex-direction:column;gap:var(--Padding-M,12px)}
+.fz-r{display:flex;flex-direction:column;gap:var(--Padding-S,8px)}
+.fz-l{display:flex;align-items:center;gap:8px;font-size:var(--Body-14-size,14px);line-height:var(--Body-14-lh,20px)}
+.fz-l .t{flex:1;min-width:0;color:var(--Text-Base-Primary,#0F0F0F)}
+.fz-l b{font-weight:400;color:var(--Text-Base-Primary,#0F0F0F);font-variant-numeric:tabular-nums}
+.fz-l .d{width:36px;text-align:right;font-weight:500}.fz-l .d.up{color:var(--Text-Brand-Default,#3B8F57)}.fz-l .d.dn{color:var(--Text-Error-Default,#E53935)}.fz-l .d.z{color:var(--Text-Base-Tertiary,#8E8E93)}
+.fz-b{position:relative;display:block;height:4px;border-radius:9999px;background:var(--Bg-Neutral-Default,#EAECED);overflow:hidden}
+.fz-b>b{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:var(--Text-Base-Primary,#0F0F0F)}.fz-b>b.g{background:var(--Bg-Brand-Default,#4EBC73)}
+.fz-b>em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--Bg-Base-Container,#fff)}
+.an-fac{display:flex;flex-direction:column;gap:var(--Padding-M,12px)}
