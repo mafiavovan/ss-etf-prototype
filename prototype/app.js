@@ -4673,7 +4673,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
     $('hmScroll').addEventListener('scroll',()=>{ if(ACC==='gl') return; const v=$('hmTopV'), d=$('hmTopD'); if(v) v.textContent=AX[ACC].tot; if(d) d.innerHTML='Денежные средства <b>'+AX[ACC].cash+'</b>'; },{passive:true});
     $('hmAcc').onclick=()=>{ if(typeof NBM!=='undefined'&&NBM.on&&NBM.st!=='open'){ toast('Сначала откройте брокерский счёт'); return; } /* 01.12: после открытия счёта выбор KASE / TFOS доступен */
       openSheet('<div class="acx-shh">'+XB+'<h3>Выберите счёт</h3></div><div class="acx-al">'+
-        Object.keys(AX).filter(id=>id!==ACC).map(id=>{ const a=AX[id]; return '<button class="acx-ar" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+(id==='gl'?'Глобальный счёт':'Торговый счёт')+'</small></span><span class="v">'+(id==='gl'?($('hmTot').textContent.trim()||a.b):a.b)+'</span></button>'; }).join('')+'</div>','acx');
+        Object.keys(AX).filter(id=>id!=='gl'||ACC!=='gl').map(id=>{ const a=AX[id]; return '<button class="acx-ar'+(id===ACC?' sel':'')+'" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+(id==='gl'?'Глобальный счёт':'Торговый счёт')+'</small></span><span class="v">'+(id==='gl'?($('hmTot').textContent.trim()||a.b):a.b)+'</span></button>'; }).join('')+'</div>','acx');
       $('acxX').onclick=closeSheet;
       sheet.querySelectorAll('[data-acx]').forEach(b=>b.onclick=()=>{ sheet.querySelectorAll('.acx-ar').forEach(x=>x.classList.toggle('sel',x===b)); setTimeout(()=>{ closeSheet(); setAcc(b.dataset.acx); },180); }); };
     // «Пополнить» на KASE / TFOS — сразу на выбранный счёт
