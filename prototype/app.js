@@ -137,7 +137,7 @@
       $('ssNote').innerHTML=want===0?'Минимум — 1/100 акции, '+fmt2(lot):lots===0?'Минимум — 1/100 акции, '+fmt2(lot):rest>=0.01?'Купим на <b>'+fmt2(cost)+'</b>, '+fmt2(rest)+' останется на счёте':'Купим ровно на <b>'+fmt2(cost)+'</b>';
       $('go').classList.toggle('off',bad||lots===0); }
     /* кнопка заявки: «Купить» / «Продать» (без «Пополнить счёт»); у нового клиента при нехватке денег она по-прежнему ведёт на пополнение */
-    $('go').textContent=sell?'Продать':'Купить';
+    $('go').textContent=sell?'Продать':'Продолжить'; /* 02.12: Figma 15359:85891 — «Продолжить» */
     if(FRESH){ const lack=!sell&&order().total>ACCS[0].bal+1e-9&&S.acc==='gl'; $('go').dataset.dep=lack?'1':''; if(lack) $('go').classList.remove('off'); } else $('go').dataset.dep='';
   }
 
@@ -4584,7 +4584,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       const pn=[...tb.querySelectorAll('.an-tp')].slice(1), fac=tb.querySelector('.an-fac');
       // «Факторы» (02.12, Figma 15356:5910 → Progress Bar FR-T): балл 0–100, изменение за период, белая риска — медиана
       { const FN=['Рост','Стоимость','Качество','Низкая волатильность'], FV=[33,65,90,90], FM=[33,33,33,68], FD=[[8,7,0,0],[12,-4,2,0],[15,-9,5,-3]];
-        const rows=p=>FV.map((v,i)=>{ const x=FD[p][i]; return '<div class="fz-r"><div class="fz-l"><span class="t">'+FN[i]+'</span><b>'+v+'</b><span class="d '+(x>0?'up':x<0?'dn':'z')+'">'+(x>0?'▲ '+x:x<0?'▼ '+(-x):'0')+'</span></div><i class="fz-b"><b class="'+(v>=80?'g':'')+'" style="width:'+v+'%"></b><em style="left:'+FM[i]+'%"></em></i></div>'; }).join('');
+        const rows=p=>FV.map((v,i)=>{ const x=FD[p][i], ld=i===2; return '<div class="fz-r'+(ld?' lead':'')+'"><div class="fz-l"><span class="t">'+FN[i]+'</span><b>'+v+'</b><span class="d '+(x>0?'up':x<0?'dn':'z')+'">'+(x>0?'▲ '+x:x<0?'▼ '+(-x):'0')+'</span></div><span class="fz-s"><i style="flex:'+v+'"></i><i style="flex:'+(100-v)+'"></i></span></div>'; }).join(''); /* 02.12 · Figma 15402:82658: сегментный бар */
         fac.innerHTML='<p class="pfz-s">Стиль: Качество и низкая волатильность</p><span class="pfz-tg">Демонстрационные данные</span><div class="fz-rs">'+rows(0)+'</div>'+
           '<div class="sx an-tsg fz-per" style="--n:3;--i:0"><span class="pl"></span><button>1 мес</button><button>3 мес</button><button>6 мес</button></div>'+
           '<p class="pfz-ds">Оценка модели от 0 до 100 среди компаний схожей капитализации, шкала неравномерная. Белая риска — медиана. Срез 15.11.2026, обновляется раз в неделю.</p>';
@@ -4686,6 +4686,22 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       if(e.target.closest('[data-sec],[data-acxs]')) return; e.stopImmediatePropagation(); e.preventDefault(); },true);
     window.__ACX={setAcc,get ACC(){return ACC;}};
   })();
+
+  // ── 02.12 · Рыночная / Лимитная цена (Figma 15359:85891): строка «Тип цены» над заявкой, шторка выбора, в лимитной — поле «Введите сумму» ──
+  { const CHD='<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 9.5l6 6 6-6" stroke="#0F0F0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const card=$('pQty').querySelector('.card'); const pt=document.createElement('button'); pt.className='ptype'; pt.id='ptype'; card.before(pt);
+    const ptSync=()=>{ pt.classList.toggle('lm',!!S.limit);
+      pt.innerHTML=S.limit?'<span class="m"><b>Лимитная</b></span>'+CHD:'<span class="m"><b>Рыночная цена</b><small>'+fmtMoney(MKT(),',')+'</small></span>'+CHD;
+      $('rowPrice').classList.toggle('pt-off',!S.limit); $('priceLab').textContent=S.limit?'Введите сумму':'Рыночная цена'; };
+    const _rnd=render; render=function(o){ _rnd(o); ptSync(); };
+    const IC={mk:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9h-9V3Z" fill="currentColor" opacity=".45"/><path d="M14 2.2A8.6 8.6 0 0 1 21.8 10H14V2.2Z" fill="currentColor"/></svg>',
+      lm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4.5" height="8" rx="1.5" fill="currentColor" opacity=".45"/><rect x="9.75" y="9" width="4.5" height="12" rx="1.5" fill="currentColor" opacity=".7"/><rect x="16.5" y="4" width="4.5" height="17" rx="1.5" fill="currentColor"/></svg>'};
+    pt.onclick=()=>{ openSheet('<div class="acx-shh"><button class="acx-x" id="ptX" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round"/></svg></button><h3>Тип цены</h3></div><div class="pt-l">'+
+        [['mk','Рыночная','Цена, которая на рынке'],['lm','Лимитная','Можно указать вручную']].map(([k,t,d])=>'<button class="pt-o'+((k==='lm')===!!S.limit?' sel':'')+'" data-pt="'+k+'"><span class="ic">'+IC[k]+'</span><span class="m"><b>'+t+'</b><small>'+d+'</small></span></button>').join('')+'</div>','acx');
+      $('ptX').onclick=closeSheet;
+      sheet.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ const lm=b.dataset.pt==='lm'; closeSheet();
+        S.mode='qty'; if(lm){ S.limit=true; S.price=''; S.field='price'; } else { S.limit=false; S.price=''; S.field='qty'; } render({glide:true}); }); };
+    ptSync(); }
 
   // ── FR DS integration hook (Вывод, D-счёт, тесты) ──
   window.__P={$:$,dev,setSide,goHome,goStock,goOrder,goConfirm,goBack,goKind,goLt,stoClose,nboFinish,nbMode,scGo,openSheet,closeSheet,toast,syncStatus,

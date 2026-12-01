@@ -105,3 +105,7 @@
 .fz-b>b{position:absolute;left:0;top:0;bottom:0;border-radius:9999px;background:var(--Text-Base-Primary,#0F0F0F)}.fz-b>b.g{background:var(--Bg-Brand-Default,#4EBC73)}
 .fz-b>em{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--Bg-Base-Container,#fff)}
 .an-fac{display:flex;flex-direction:column;gap:var(--Padding-M,12px)}
+/* 02.12 · «Факторы» — сегментный бар (Figma 15402:82658): 12 px, заполненная часть и остаток, зазор 4 px, ведущий фактор — зелёный */
+.fz-s{display:flex;gap:4px;height:12px}.fz-s i{display:block;min-width:4px;border-radius:9999px;background:var(--Bg-Neutral-Default,#EAECED)}.fz-s i:first-child{background:#636366}
+.fz-r.lead .fz-s i:first-child{background:var(--Bg-Brand-Default,#4EBC73)}
+.fz-l .t{color:var(--Text-Base-Tertiary,#636366)}.fz-r.lead .fz-l .t{color:var(--Text-Base-Primary,#0F0F0F)}
