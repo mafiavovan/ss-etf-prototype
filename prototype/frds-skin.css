@@ -565,3 +565,13 @@
 @keyframes nb4pop{0%{transform:rotateY(0) scale(.86)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @keyframes nb4ray{0%{opacity:1;stroke-dashoffset:14}100%{opacity:0;stroke-dashoffset:-30}}
 @media (prefers-reduced-motion:reduce){.nb4-halo,.nb4-r .o1,.nb4-r .o2,.nb4-sh .in,.nb4-sh .gl::after{animation:none!important}}
+
+/* 01.12 · шестерня настроек графика убрана везде (главная клиента, новичка, счёт) — переключатель периода на всю ширину */
+.hm-gear{display:none!important}
+
+/* 01.12 · промоплитка «Аналитика Freedom» — новый блок (Figma 15280:179788): тёмный фон с графиком, логотип тикера перед названием */
+.hid-c.hid-v2,#device .cat-g .tile.hid-c.hid-v2,#device .ct-g .tile.hid-c.hid-v2{background:#171717!important}
+.hid-c.hid-v2::before,.hid-c.hid-v2[data-hid]::before{background-image:url(media/idea-bg2.jpg);filter:none}
+.hid-c.hid-v2 .hid-kr{display:flex;align-items:center;gap:6px;margin-top:2px}
+.hid-c.hid-v2 .hid-kr .hid-k{margin-top:0}
+.hid-c.hid-v2 .hid-lg{width:24px;height:24px;border-radius:999px;background:#fff;object-fit:cover;flex:none}

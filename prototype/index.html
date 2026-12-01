@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Freedom · партнёрам · Single Stock ETF</title>
-<link rel="stylesheet" href="app.css?v=20261201112320">
-<link rel="stylesheet" href="frds-tokens.css?v=20261201112320">
-<link rel="stylesheet" href="frds-skin.css?v=20261201112320">
-<link rel="stylesheet" href="bridge.css?v=20261201112320">
-<link rel="stylesheet" href="pf-shared.css?v=20261201112320">
+<link rel="stylesheet" href="app.css?v=20261201130702">
+<link rel="stylesheet" href="frds-tokens.css?v=20261201130702">
+<link rel="stylesheet" href="frds-skin.css?v=20261201130702">
+<link rel="stylesheet" href="bridge.css?v=20261201130702">
+<link rel="stylesheet" href="pf-shared.css?v=20261201130702">
 </head>
 <body>
 <div class="caption">Прототип для партнёров: акции и Single Stock ETF. Выберите сценарий на первом экране, переключать «Новичок | Клиент» можно табом под телефоном</div>
@@ -880,16 +880,16 @@
             <div class="cd an-c an2" id="anRec">
               <div class="an-h"><b>Что думают аналитики</b><span>28 аналитиков · обновлено сегодня</span></div>
               <div class="a2-top">
-                <div class="a2-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#F2F2F5" stroke-width="12" fill="none"/>
-                  <circle class="a2-s" cx="60" cy="60" r="50" pathLength="100" stroke="#10C810" style="--l:60.4;--o:0;--d:.15s"/>
+                <div class="a2-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" stroke="#EAECED" stroke-width="12" fill="none"/>
+                  <circle class="a2-s" cx="60" cy="60" r="50" pathLength="100" stroke="#4EBC73" style="--l:60.4;--o:0;--d:.15s"/>
                   <circle class="a2-s" cx="60" cy="60" r="50" pathLength="100" stroke="#C7C7CC" style="--l:26.9;--o:-62.4;--d:.45s"/>
-                  <circle class="a2-s" cx="60" cy="60" r="50" pathLength="100" stroke="#FF5A5A" style="--l:6.7;--o:-91.3;--d:.7s"/></svg>
+                  <circle class="a2-s" cx="60" cy="60" r="50" pathLength="100" stroke="#FF3347" style="--l:6.7;--o:-91.3;--d:.7s"/></svg>
                   <div class="a2-c"><b>7,8</b><span>из 10</span></div></div>
                 <div class="a2-r">
                   <span class="a2-vd"><i></i>Покупать</span>
-                  <div class="a2-row"><span class="k">Покупать</span><span class="n">18</span><span class="br"><i style="--w:64%;--c:#10C810"></i></span></div>
+                  <div class="a2-row"><span class="k">Покупать</span><span class="n">18</span><span class="br"><i style="--w:64%;--c:#4EBC73"></i></span></div>
                   <div class="a2-row"><span class="k">Держать</span><span class="n">8</span><span class="br"><i style="--w:29%;--c:#C7C7CC"></i></span></div>
-                  <div class="a2-row"><span class="k">Продавать</span><span class="n">2</span><span class="br"><i style="--w:7%;--c:#FF5A5A"></i></span></div>
+                  <div class="a2-row"><span class="k">Продавать</span><span class="n">2</span><span class="br"><i style="--w:7%;--c:#FF3347"></i></span></div>
                 </div>
               </div>
               <div class="a2-idx">Индекс Freedom — оценка от 0 до 10 по рейтингам аналитиков, отчётности и динамике цены</div>
@@ -1139,14 +1139,14 @@
     </div>
   </div>
 </div>
-<script src="tickers.js?v=20261201112320"></script>
-<script src="pf-shared.js?v=20261201112320"></script>
-<script src="app.js?v=20261201112320"></script>
+<script src="tickers.js?v=20261201130702"></script>
+<script src="pf-shared.js?v=20261201130702"></script>
+<script src="app.js?v=20261201130702"></script>
 <script>
 /* Автостарт сценария Single Stock ETF. Добавьте ?picker=1, чтобы показать экран выбора сценария. */
 (function(){ if(/[?&]picker=1/.test(location.search)) return;
   var t=0, iv=setInterval(function(){ var sc=document.getElementById('scp'), b=document.querySelector('[data-sc="ss"]'); if(sc&&b&&sc.classList.contains('on')){ clearInterval(iv); setTimeout(function(){ b.click(); },400); } if(++t>200) clearInterval(iv); },50); })();
 </script>
-<script src="bridge.js?v=20261201112320"></script>
+<script src="bridge.js?v=20261201130702"></script>
 </body>
 </html>
