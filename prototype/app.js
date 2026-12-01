@@ -4636,6 +4636,10 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
     const cashSheet=()=>{ const a=AX[ACC]; openSheet('<div class="acx-shh">'+XB+'<h3>Денежные средства</h3></div>'+
       '<div class="acx-cs">'+a.cs.map(([k,v])=>'<div class="r"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>','acx'); $('acxX').onclick=closeSheet; };
     $('acxCash').onclick=cashSheet; $('acxCardC').onclick=cashSheet;
+    /* 01.12 · «Свободно для торговли» (Глобальный счёт) — шторка с деталями по валютам, как «Денежные средства» у KASE / TFOS */
+    $('hmFree').onclick=()=>{ const v=($('hmFree').querySelector('b')||{}).textContent||'$0,00', n=v.replace(/^\$/,'').trim();
+      openSheet('<div class="acx-shh">'+XB+'<h3>Свободно для торговли</h3></div><div class="acx-cs">'+
+        [['Свободно для торговли',v],['USD',n+' $'],['KZT','0,00 ₸'],['EUR','0,00 €']].map(([k,x])=>'<div class="r"><span>'+k+'</span><b>'+x+'</b></div>').join('')+'</div>','acx'); $('acxX').onclick=closeSheet; };
     function setAcc(k){ ACC=k; const a=AX[k];
       H.classList.remove('acx-kz','acx-za'); if(k!=='gl') H.classList.add('acx-'+k);
       [$('hmAcc'),$('hmAccT')&&$('hmAccT').querySelector('.a')].forEach(el=>{ if(el) el.innerHTML=a.lb+CHV; });
@@ -4646,9 +4650,9 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       const sc=$('hmScroll'); if(sc) sc.scrollTop=0; }
     // шапка при скролле — сумма выбранного счёта
     $('hmScroll').addEventListener('scroll',()=>{ if(ACC==='gl') return; const v=$('hmTopV'), d=$('hmTopD'); if(v) v.textContent=AX[ACC].tot; if(d) d.innerHTML='Денежные средства <b>'+AX[ACC].cash+'</b>'; },{passive:true});
-    $('hmAcc').onclick=()=>{ if(FRESH){ toast('Сначала откройте брокерский счёт'); return; }
+    $('hmAcc').onclick=()=>{ if(typeof NBM!=='undefined'&&NBM.on&&NBM.st!=='open'){ toast('Сначала откройте брокерский счёт'); return; } /* 01.12: после открытия счёта выбор KASE / TFOS доступен */
       openSheet('<div class="acx-shh">'+XB+'<h3>Выберите счёт</h3></div><div class="acx-al">'+
-        Object.keys(AX).map(id=>{ const a=AX[id]; return '<button class="acx-ar'+(id===ACC?' sel':'')+'" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+a.s+'</small></span><span class="v">'+a.b+'</span></button>'; }).join('')+'</div>','acx');
+        Object.keys(AX).map(id=>{ const a=AX[id]; return '<button class="acx-ar'+(id===ACC?' sel':'')+'" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+a.s+'</small></span><span class="v">'+(id==='gl'?($('hmTot').textContent.trim()||a.b):a.b)+'</span></button>'; }).join('')+'</div>','acx');
       $('acxX').onclick=closeSheet;
       sheet.querySelectorAll('[data-acx]').forEach(b=>b.onclick=()=>{ sheet.querySelectorAll('.acx-ar').forEach(x=>x.classList.toggle('sel',x===b)); setTimeout(()=>{ closeSheet(); setAcc(b.dataset.acx); },180); }); };
     // «Пополнить» на KASE / TFOS — сразу на выбранный счёт
