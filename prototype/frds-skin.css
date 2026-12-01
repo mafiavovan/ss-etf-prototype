@@ -501,11 +501,7 @@
 #scrHome.acx-kz #hmTot,#scrHome.acx-za #hmTot,#scrHome.acx-kz #hmFree,#scrHome.acx-za #hmFree{display:none}
 #scrHome.acx-kz .acx-tot,#scrHome.acx-za .acx-tot{display:block}
 #scrHome.acx-kz .acx-cash{display:flex}
-#scrHome.acx-za .acx-card{display:block}
-#scrHome.acx-kz .hm-head{background:radial-gradient(ellipse 70% 38% at 50% -6%,rgba(255,255,255,.4),rgba(255,255,255,0) 72%),radial-gradient(ellipse 120% 70% at 20% 20%,rgba(120,90,230,.9) 0%,rgba(79,47,184,0) 70%),linear-gradient(180deg,#4F2FB8 0%,#4F2FB8 45%,#210F5C 100%)}
-#scrHome.acx-za .hm-head{background:radial-gradient(ellipse 70% 38% at 50% -6%,rgba(255,255,255,.3),rgba(255,255,255,0) 72%),radial-gradient(ellipse 120% 70% at 20% 20%,rgba(60,70,180,.9) 0%,rgba(27,33,115,0) 70%),linear-gradient(180deg,#1B2173 0%,#1B2173 45%,#0D1147 100%)}
-#scrHome.acx-kz #hmTop::after{background:rgba(79,47,184,.6)}
-#scrHome.acx-za #hmTop::after{background:rgba(27,33,115,.65)}
+#scrHome.acx-za .acx-cash{display:flex}
 #scrHome.acx-kz .hm-acts .hm-act:not(:first-child),#scrHome.acx-za .hm-acts .hm-act:not(:first-child){display:none}
 #scrHome.acx-kz .hm-acts .hm-act:first-child,#scrHome.acx-za .hm-acts .hm-act:first-child{flex:1;justify-content:center}
 #scrHome.acx-kz .hm-bridge>.hm-blk:first-child{display:none}
@@ -596,3 +592,12 @@
 #device .af2-dv{display:block;height:1px;margin:12px 0 8px;background:var(--Border-Base-Default,#EAECED)}
 #device .af2-t{font-size:16px;line-height:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #device .af2-d{margin:0;font-size:14px;line-height:20px;color:var(--Text-Base-Secondary,#3A3A3C);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 02.12 · Счета (Figma 15426:85275): KASE и TFOS — синяя шапка как у Global; TFOS — плашка «Денежные средства», свой портфель */
+#acxPfZ{display:none}
+#scrHome.acx-za #pfSecs{display:none!important}
+#scrHome.acx-za #acxPfZ{display:block}
+#acxPfZ .pf-sh small{margin-left:6px;font-size:12px;font-weight:400}
+#acxPfZ .up{color:var(--Text-Brand-Default,#1BA74B)}#acxPfZ .dn{color:var(--Text-Negative-Default,#E5383B)}
+#acxPfZ .acx-lg{background:#fff;overflow:hidden;border-radius:50%}#acxPfZ .acx-lg img{width:100%;height:100%;display:block;object-fit:cover}
+#acxPfZ .pf-row{cursor:default}
+#hmNews .row1 img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}

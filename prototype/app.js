@@ -1791,7 +1791,7 @@
     {t:'Ethereum обновился до версии 3.0: что изменилось для пользователей',p:['Обновление снизило комиссии в сети и ускорило подтверждение транзакций.','Для держателей ETH это долгосрочный позитив: дешевле сеть — больше приложений и спроса на монету.']},
     {t:'Solana обогнала Ethereum по объёму транзакций за сутки',p:['Сеть Solana обработала рекордный объём операций благодаря мем-токенам и DeFi-приложениям.','Эксперты считают, что конкуренция блокчейнов продолжит снижать стоимость переводов.']},
     {t:'Центробанк рассматривает регулирование стейблкоинов',p:['Регулятор готовит правила для выпуска и обращения стейблкоинов.','Для инвесторов это может означать больше прозрачности и защиты при работе с криптовалютой.']}];
-  const newsHTML=list=>'<div class="cd nws se-news"><div class="ttl">Новости</div><div>'+list.map((n,i)=>'<button class="it" data-sn="'+i+'"><span class="row1"><span>'+n.t+'</span>'+(n.img?'<img src="'+(document.querySelector('[data-news="0"] img')||{}).src+'" alt="">':'')+'</span><span class="row2"><span class="m"><b>Крипто</b> · 2 часа назад</span><span class="rd">Читать →</span></span></button>').join('')+
+  const newsHTML=list=>'<div class="cd nws se-news"><div class="ttl">Новости</div><div>'+list.map((n,i)=>'<button class="it" data-sn="'+i+'"><span class="row1"><span>'+n.t+'</span>'+'<img src="media/'+(i?'nw-chip':'nw-btc')+'.jpg" alt="">' /* 02.12: превью 64×64 у каждой новости (Figma 15106:63844) */+'</span><span class="row2"><span class="m"><b>Крипто</b> · 2 часа назад</span><span class="rd">Читать →</span></span></button>').join('')+
     '</div><button class="all" data-t="Лента новостей — в следующей итерации">Посмотреть новости</button></div>';
 
   // heatmaps
@@ -4621,7 +4621,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       gl:{lb:'GL 789099',n:'GL-789099',s:'Глобальный · торговый счёт',b:'$11 200,52',i:'GL'},
       kz:{lb:'KZ 854212',n:'KZ-854212',s:'Торговый счёт · KASE',b:'421 032,42 ₸',i:'KZ',tot:'₸67 227,37',cash:'₸2 629,76',
         cs:[['Денежные средства','₸2 629,76'],['KZT','1 629,32 ₸'],['EUR','0,00 €'],['USD','2,52 $']]},
-      za:{lb:'ZA-757800',n:'ZA-757800',s:'Торговый счёт · TFOS',b:'123 090,76 ₸',i:'ZA',tot:'$12 242,12',cash:'$199,52',
+      za:{lb:'ZA-757800',n:'ZA-757800',s:'Торговый счёт · TFOS',b:'123 090,76 ₸',i:'ZA',tot:'$12 242,12',cash:'$519,40',
         cs:[['Денежные средства','$199,52'],['KZT','12 002,12 ₸'],['RUB','0,00 ₽'],['USD','0,00 $']]}};
     let ACC='gl';
     const H=$('scrHome'), tot=$('hmTot'), wrap=tot.parentNode;
@@ -4639,6 +4639,18 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       '<div class="pf-sec open"><button class="pf-sh" data-acxs><span><span class="k">Акции</span><span class="v">₸67 227,37<small class="up">+$940,48 (+11,35 %) за день</small></span></span>'+CHD+'</button><div class="pf-bd"><div>'+
         row('aira','AIRA','4 шт. по 152,00 ₸','609,96','−23,04 ₸ −3,6 %',0)+row('kzto','KZTO','10 шт. по 329,60 ₸','3 296,00','+264,00 ₸ +8,7 %',1)+'</div></div></div>'+
       '<div class="pf-sec"><button class="pf-sh" data-acxs><span><span class="k">Облигации</span><span class="v">$400,00<small class="up">+3,6 % за день</small></span></span>'+CHD+'</button><div class="pf-bd"><div></div></div></div></div>');
+    /* 02.12 · TFOS (Figma 15086:166732): свои бумаги — целые акции, облигации, долгосрочные $1 000 */
+    const lgT=k=>'<span class="lg acx-lg"><img src="media/'+({aapl:'img-5c8ddce874.png',tsla:'img-1769e7797f.png',nvda:'img-581c6a9bf9.png',ko:'img-bc722516f9.png',msft:'img-684ef30836.png',amzn:'img-3c0bfe9ec7.png'})[k]+'" alt=""></span>';
+    const rowZ=(k,t,s2,v,d,up)=>'<button class="pf-row" data-acxt="'+t+'">'+lgT(k)+'<span class="m"><span class="t">'+t+'</span><span class="s">'+s2+'</span></span><span class="r"><span class="t">'+v+'</span><span class="s '+(up?'up':'dn')+'">'+d+'</span></span></button>';
+    $('acxPf').insertAdjacentHTML('afterend','<div id="acxPfZ">'+
+      '<div class="pf-sec open"><button class="pf-sh" data-acxs><span><span class="k">Акции</span><span class="v">$9 227,37<small class="up">+$940,48 (+11,35 %) за день</small></span></span>'+CHD+'</button><div class="pf-bd"><div>'+
+        rowZ('aapl','AAPL.US','4 шт. по 152,00 $','609,96','−$23,04 −3,6 %',0)+rowZ('tsla','TSLA','10 шт. по 329,60 $','3 296,00','+$264,00 +8,7 %',1)+rowZ('nvda','NVDA.US','12 шт. по 178,20 $','2 138,40','+$594,00 +38,5 %',1)+
+        rowZ('ko','KO.US','20 шт. по 71,05 $','1 421,00','+$8,40 +0,6 %',1)+rowZ('msft','MSFT.US','2 шт. по 412,30 $','824,60','+$104,60 +14,5 %',1)+rowZ('amzn','AMZN.US','3 шт. по 229,60 $','688,80','−$121,00 −14,9 %',0)+'</div></div></div>'+
+      '<div class="pf-sec"><button class="pf-sh" data-acxs><span><span class="k">Облигации</span><span class="v">$400,00<small class="up">+3,6 % за день</small></span></span>'+CHD+'</button><div class="pf-bd"><div></div></div></div>'+
+      '<div class="pf-sec"><button class="pf-sh" data-acxs><span><span class="k">Долгосрочные инвестиции</span><span class="v">$1 000,00</span></span>'+CHD+'</button><div class="pf-bd"><div></div></div></div></div>');
+    $('acxPfZ').addEventListener('click',e=>{ const h=e.target.closest('[data-acxs]'); if(h) h.parentNode.classList.toggle('open'); });
+    // D-счёт у TFOS: 1 009,10 $ и своя страница ZA-D757800
+    window.addEventListener('click',e=>{ if(ACC!=='za') return; const r=e.target.closest('#scrHome .pf-row.dacc'); if(!r||!window.__DS) return; e.stopImmediatePropagation(); e.preventDefault(); window.__DS.open('dacc',{acc:'za'}); },true);
     $('acxPf').addEventListener('click',e=>{ const h=e.target.closest('[data-acxs]'); if(h){ h.parentNode.classList.toggle('open'); return; } const r=e.target.closest('[data-acxt]'); if(r) toast(r.dataset.acxt+' · карточка бумаги KASE — в следующей итерации'); });
     const pf=$('pfBlk'), br=pf.previousElementSibling;
     const cashSheet=()=>{ const a=AX[ACC]; openSheet('<div class="acx-shh">'+XB+'<h3>Денежные средства</h3></div>'+
@@ -4652,6 +4664,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       H.classList.remove('acx-kz','acx-za'); if(k!=='gl') H.classList.add('acx-'+k);
       [$('hmAcc'),$('hmAccT')&&$('hmAccT').querySelector('.a')].forEach(el=>{ if(el) el.innerHTML=a.lb+CHV; });
       if(k!=='gl'){ $('acxTot').textContent=a.tot; $('acxCash').querySelector('b').textContent=a.cash; }
+      { const d=document.querySelector('#scrHome .pf-row.dacc .r'); if(d){ if(d.dataset.o==null) d.dataset.o=d.innerHTML; d.innerHTML=k==='za'?'<span class="t">1 009,10 $</span>':d.dataset.o; } }
       // блоки ниже портфеля: KASE — ничего, TFOS — только «Новости»
       if(k==='kz') br.appendChild(pf); else br.after(pf);
       let n=br.nextElementSibling; while(n){ if(n!==pf) n.classList.toggle('acx-h',k==='kz'||(k==='za'&&n.id!=='hmNews')); n=n.nextElementSibling; }
@@ -4660,7 +4673,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
     $('hmScroll').addEventListener('scroll',()=>{ if(ACC==='gl') return; const v=$('hmTopV'), d=$('hmTopD'); if(v) v.textContent=AX[ACC].tot; if(d) d.innerHTML='Денежные средства <b>'+AX[ACC].cash+'</b>'; },{passive:true});
     $('hmAcc').onclick=()=>{ if(typeof NBM!=='undefined'&&NBM.on&&NBM.st!=='open'){ toast('Сначала откройте брокерский счёт'); return; } /* 01.12: после открытия счёта выбор KASE / TFOS доступен */
       openSheet('<div class="acx-shh">'+XB+'<h3>Выберите счёт</h3></div><div class="acx-al">'+
-        Object.keys(AX).map(id=>{ const a=AX[id]; return '<button class="acx-ar'+(id===ACC?' sel':'')+'" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+a.s+'</small></span><span class="v">'+(id==='gl'?($('hmTot').textContent.trim()||a.b):a.b)+'</span></button>'; }).join('')+'</div>','acx');
+        Object.keys(AX).filter(id=>id!==ACC).map(id=>{ const a=AX[id]; return '<button class="acx-ar" data-acx="'+id+'"><span class="av">'+a.i+'</span><span class="m"><b>'+a.n+'</b><small>'+(id==='gl'?'Глобальный счёт':'Торговый счёт')+'</small></span><span class="v">'+(id==='gl'?($('hmTot').textContent.trim()||a.b):a.b)+'</span></button>'; }).join('')+'</div>','acx');
       $('acxX').onclick=closeSheet;
       sheet.querySelectorAll('[data-acx]').forEach(b=>b.onclick=()=>{ sheet.querySelectorAll('.acx-ar').forEach(x=>x.classList.toggle('sel',x===b)); setTimeout(()=>{ closeSheet(); setAcc(b.dataset.acx); },180); }); };
     // «Пополнить» на KASE / TFOS — сразу на выбранный счёт
