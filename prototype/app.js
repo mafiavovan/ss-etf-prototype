@@ -4584,10 +4584,10 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       const pn=[...tb.querySelectorAll('.an-tp')].slice(1), fac=tb.querySelector('.an-fac');
       // «Факторы» (02.12, Figma 15356:5910 → Progress Bar FR-T): балл 0–100, изменение за период, белая риска — медиана
       { const FN=['Рост','Стоимость','Качество','Низкая волатильность'], FV=[33,65,90,90], FM=[33,33,33,68], FD=[[8,7,0,0],[12,-4,2,0],[15,-9,5,-3]];
-        const rows=p=>FV.map((v,i)=>{ const x=FD[p][i], ld=i===2; return '<div class="fz-r'+(ld?' lead':'')+'"><div class="fz-l"><span class="t">'+FN[i]+'</span><b>'+v+'</b><span class="d '+(x>0?'up':x<0?'dn':'z')+'">'+(x>0?'▲ '+x:x<0?'▼ '+(-x):'0')+'</span></div><span class="fz-s"><i style="flex:'+v+'"></i><i style="flex:'+(100-v)+'"></i></span></div>'; }).join(''); /* 02.12 · Figma 15402:82658: сегментный бар */
+        const rows=p=>FV.map((v,i)=>{ const x=FD[p][i], per=['за 1 мес','за 3 мес','за 6 мес'][p]; /* 02.12 · FR-T Progress Bar · S · Default */ return '<div class="pfz-pb"><div class="lbl"><span class="t">'+FN[i]+'</span><span class="v">'+v+'</span></div><div class="tr"><i style="width:'+v+'%"></i></div><span class="pfz-cap">'+(x>0?'+'+x+' '+per:x<0?'−'+(-x)+' '+per:'без изменений '+per)+'</span></div>'; }).join('');
         fac.innerHTML='<p class="pfz-s">Стиль: Качество и низкая волатильность</p><span class="pfz-tg">Демонстрационные данные</span><div class="fz-rs">'+rows(0)+'</div>'+
           '<div class="sx an-tsg fz-per" style="--n:3;--i:0"><span class="pl"></span><button>1 мес</button><button>3 мес</button><button>6 мес</button></div>'+
-          '<p class="pfz-ds">Оценка модели от 0 до 100 среди компаний схожей капитализации, шкала неравномерная. Белая риска — медиана. Срез 15.11.2026, обновляется раз в неделю.</p>';
+          '<p class="pfz-ds">Оценка модели от 0 до 100 среди компаний схожей капитализации, шкала неравномерная. Срез 15.11.2026, обновляется раз в неделю.</p>';
         seg(fac.querySelector('.fz-per'),i=>{ fac.querySelector('.fz-rs').innerHTML=rows(i); }); }
       const CH16='<svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       // Title · L · Type=Button (Ghost S); List Item · Compact + Arrow; Progress Bar · S — по метрикам и токенам FR-T
