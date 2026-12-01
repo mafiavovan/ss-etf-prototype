@@ -3557,11 +3557,27 @@
   const nbDayS=()=>{ const g=NBM.gift?10:0, b=nbInv(); return '+'+fmt2(g)+' ('+(g?'+'+dec(b?g/b*100:100,0):'0')+' %)'; };
   // «Счёт открывается» — вариант A (концепт concepts/account-opening.html): 3D-щит из слоёв, кольцо, блик; анимации на CSS (frds-skin.css, .nb3d)
   const NB3SH='M50 4 88 18v30c0 25-16 41-38 50C28 89 12 73 12 48V18Z';
-  const NB3D=()=>{ let l=''; for(let i=10;i>=1;i--) l+='<div class="lay" style="transform:translateZ('+(-i*2)+'px)"><svg viewBox="0 0 100 100"><path d="'+NB3SH+'" fill="hsl(222 70% '+(30+i)+'%)"/></svg></div>';
-    return '<div class="nb3d" aria-hidden="true"><i class="nb3d-halo"></i><svg class="nb3d-ring" viewBox="0 0 100 100"><defs><linearGradient id="nb3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fc2ff" stop-opacity=".2"/></linearGradient></defs>'+
-      '<circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.6"/><circle class="arc" cx="50" cy="50" r="47" fill="none" stroke="url(#nb3g)" stroke-width="2.6" stroke-linecap="round" pathLength="300"/><circle class="fin" cx="50" cy="50" r="47" fill="none" stroke="#7df0a3" stroke-width="2.6" stroke-linecap="round" pathLength="300"/></svg>'+
-      '<div class="nb3d-sh">'+l+'<div class="lay face"><svg viewBox="0 0 100 100"><defs><linearGradient id="nb3f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4ecff"/><stop offset="1" stop-color="#a9c0ff"/></linearGradient></defs><path d="'+NB3SH+'" fill="url(#nb3f)"/><path d="M50 10 82 22v26c0 21-13 35-32 43" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>'+
-      '<path class="chk" pathLength="40" d="m33 50 11 11 24-24" fill="none" stroke="#2d5be3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lay spark"></div></div></div>'; };
+  // 01.12 · v2: без блока шагов, акцент на лоадере — кольцо прогресса (три рывка), проценты, орбиты, финал с искрами и галочкой
+  const NB3D=()=>{ let l=''; for(let i=12;i>=1;i--) l+='<div class="lay" style="transform:translateZ('+(-i*2)+'px)"><svg viewBox="0 0 100 100"><path d="'+NB3SH+'" fill="hsl(224 72% '+(28+i)+'%)"/></svg></div>';
+    let rays=''; for(let i=0;i<16;i++){ const a=i/16*Math.PI*2,c=Math.cos(a),n=Math.sin(a); rays+='<line class="ray" style="animation-delay:'+(i%2?60:0)+'ms" x1="'+(150+c*122).toFixed(1)+'" y1="'+(150+n*122).toFixed(1)+'" x2="'+(150+c*150).toFixed(1)+'" y2="'+(150+n*150).toFixed(1)+'"/>'; }
+    return '<div class="nb4" id="nb4" aria-hidden="true"><i class="nb4-halo"></i><svg class="nb4-r" viewBox="0 0 300 300"><defs><linearGradient id="nb4g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd6ff"/></linearGradient><filter id="nb4b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>'+
+      '<g class="o1"><circle cx="150" cy="150" r="142" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 9"/><circle cx="150" cy="8" r="3" fill="#fff" opacity=".8"/></g>'+
+      '<g class="o2"><circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><circle cx="278" cy="150" r="2.2" fill="#cfe2ff"/><circle cx="22" cy="150" r="1.6" fill="#cfe2ff" opacity=".7"/></g>'+
+      '<circle cx="150" cy="150" r="112" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5"/>'+
+      '<circle class="pr" cx="150" cy="150" r="112" fill="none" stroke="url(#nb4g)" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 150 150)" filter="url(#nb4b)" opacity=".7"/>'+
+      '<circle class="pr" cx="150" cy="150" r="112" fill="none" stroke="url(#nb4g)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 150 150)"/>'+
+      '<g class="hd"><circle cx="150" cy="38" r="9" fill="#fff" opacity=".35" filter="url(#nb4b)"/><circle cx="150" cy="38" r="5" fill="#fff"/></g><g>'+rays+'</g></svg>'+
+      '<div class="nb4-sh"><div class="in">'+l+'<div class="lay face"><svg viewBox="0 0 100 100"><defs><linearGradient id="nb3f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4ecff"/><stop offset="1" stop-color="#a9c0ff"/></linearGradient></defs><path d="'+NB3SH+'" fill="url(#nb3f)"/><path d="M50 10 82 22v26c0 21-13 35-32 43" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>'+
+      '<path class="chk" pathLength="40" d="m33 50 11 11 24-24" fill="none" stroke="#2d5be3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lay gl"></div></div></div><span class="nb4-pc">0 %</span></div>'; };
+  // прогресс кольца: 0–4,4 с тремя рывками, затем .done (зелёное кольцо, искры, галочка)
+  let nb4R=0;
+  function nb4Run(){ cancelAnimationFrame(nb4R); const t0=performance.now(), LOAD=4400, ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    const P=t=>{ if(t>=LOAD) return 1; const sg=LOAD/3,k=Math.floor(t/sg),f=(t-k*sg)/sg; return (k+ez(Math.min(1,f/.8)))/3; };
+    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fr=now=>{ const el=document.getElementById('nb4'); if(!el) return; const t=red?(now-t0>LOAD?LOAD:LOAD*.67):now-t0, p=P(t);
+      el.querySelectorAll('.pr').forEach(c=>c.setAttribute('stroke-dashoffset',(100-p*100).toFixed(2))); el.querySelector('.hd').setAttribute('transform','rotate('+(p*360).toFixed(1)+' 150 150)');
+      el.querySelector('.nb4-pc').textContent=Math.round(p*100)+' %'; if(p>=1){ el.classList.add('done'); return; } nb4R=requestAnimationFrame(fr); };
+    nb4R=requestAnimationFrame(fr); }
   function nbHero(){ const s=NBM.st;
     if(s==='new') return '<h1 class="nb-h1">Откройте брокерский счёт и&nbsp;инвестируйте</h1>'+
       '<p class="nb-p">Сделайте первый шаг к финансовым целям и инвестируйте</p>'+
@@ -3574,7 +3590,6 @@
     if(s==='opening') return NB3D()+
       '<div class="nb3-sw"><h1 class="nb-h1 s1">Счёт открывается…</h1><h1 class="nb-h1 s2">Счёт открыт</h1></div>'+
       '<div class="nb3-sw"><p class="nb-p s1">Проверяем данные — обычно пару минут. Пришлём уведомление</p><p class="nb-p s2">Можно пополнить счёт и купить первую бумагу</p></div>'+
-      '<div class="nb3-steps">'+['Проверяем паспорт','Сверяем анкету','Открываем брокерский счёт'].map((t,i)=>'<div class="nb3-st" style="--i:'+i+'"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><span>'+t+'</span></div>').join('')+'</div>'+
       ''+(NBM.otc?nbOrd('исполним после открытия'):'');
     // opened: exactly the client hero — total, «свободно для торговли», day result, chart, period switch
     return '<div class="hm-tot"><div class="l">Всего на счёте</div><div class="v" id="nbTot">'+fmt2(nbTotal())+'</div>'+
@@ -3821,7 +3836,7 @@
       if(i<6) bs[i].classList.add('c'); else { clearInterval(t); setTimeout(()=>{ const b=$('nbOtpB'); if(b) b.classList.add('ok'); },150); setTimeout(()=>{ if(!$('nbOtpB')) return; closeSheet(); nboFinish(); },850); } },240); }
   function nboFinish(){ nbaStop(); nbStClose(); ['on-nbo','on-nbb'].forEach(c=>dev.classList.remove(c)); $('scrNbO').setAttribute('aria-hidden','true'); $('scrNbB').setAttribute('aria-hidden','true');
     if(dev.classList.contains('cr')||dev.classList.contains('se')) goInv();
-    NBM.st='opening'; nbRender(); $('hmScroll').scrollTo({top:0}); syncStatus(); clearTimeout(NBM.tm); NBM.tm=setTimeout(nbOpened,5200); }
+    NBM.st='opening'; nbRender(); nb4Run(); $('hmScroll').scrollTo({top:0}); syncStatus(); clearTimeout(NBM.tm); NBM.tm=setTimeout(nbOpened,5200); }
   function clGiftShow(){ if($('clGift')) return; const br=[...document.querySelectorAll('#scrHome .hm-bridge, .hm-bridge')].find(b=>!b.closest('#nbBody')&&/Счета и карты/.test(b.textContent)); if(!br) return;
     const d=document.createElement('div'); d.className='hm-bridge nb-br cl-gift'; d.id='clGift';
     d.innerHTML='<button class="nb-gift" id="clGiftB"><i class="fdots" aria-hidden="true"></i><i class="gw"></i><span class="m"><b>Акция уже ваша</b><span>'+(PMODE==='tok'?'Акция':'Single stock')+' на $10 — это бесплатно</span><em>Забрать подарок</em></span><span class="art">'+gbxH(136,'op2')+NBGL.map((g,i)=>'<span class="gl" style="--x:'+g[1]+'px;--y:'+g[2]+'px;--k:'+i+'">'+nbL(g[0])+'</span>').join('')+'</span></button>';
