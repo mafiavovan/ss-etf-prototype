@@ -111,3 +111,10 @@
 .fz-l .t{color:var(--Text-Base-Tertiary,#636366)}.fz-r.lead .fz-l .t{color:var(--Text-Base-Primary,#0F0F0F)}
 /* Progress Bar · S · Caption (Caption/Regular 13, Text/Base/Secondary) */
 .pfz-cap{font-size:var(--Caption-13-size,13px);line-height:var(--Caption-13-lh,18px);color:var(--Text-Base-Secondary,#3A3A3C)}
+/* 02.12 · «Факторы»: Progress Bar + Tag S Subtle справа (Figma 15356:5910) */
+.fac-r{display:flex;align-items:center;gap:var(--Padding-M,12px)}.fac-r>.pfz-pb{flex:1;min-width:0}
+.fac-d{flex:none;width:44px;display:flex;justify-content:flex-end}
+.fac-tag{font-style:normal;height:20px;padding:0 6px;border-radius:9999px;display:inline-flex;align-items:center;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.fac-tag.g{background:var(--Tag-Green-Subtle,rgba(78,188,115,.16));color:var(--Text-Brand-Default,#3B8F57)}
+.fac-tag.n{background:var(--Tag-Neutral-Subtle,var(--Bg-Neutral-Default,#EAECED));color:var(--Text-Base-Secondary,#3A3A3C)}
+.fac-tag.r{background:rgba(255,51,71,.12);color:var(--Text-Error-Default,#E53935)}
