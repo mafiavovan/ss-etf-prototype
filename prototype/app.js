@@ -4507,7 +4507,7 @@ const CUSVG={"USD": "<svg width=\"32\" height=\"32\" viewBox=\"0 0 32 32\" fill=
       if(e.target.closest('[data-haf-bell]')){ e.stopPropagation(); if(dev.classList.contains('nb')&&window.__DS) window.__DS.open('noacc'); else toast('Уведомления о новых материалах включены'); } }); }
 
   document.addEventListener('click',e=>{ const a=e.target.closest('[data-hid-all]'); if(a){ e.stopImmediatePropagation(); const tb=document.querySelectorAll('#tabs>button')[3]; if(tb) tb.click(); return; }
-    const c=e.target.closest('[data-hid]'); if(c){ e.stopImmediatePropagation(); dsOpen('ist',{k:(['pltr','nvda','aapl'])[+c.dataset.hid]||'aapl',tab:1}); } },true);
+    const c=e.target.closest('[data-hid]'); if(c){ e.stopImmediatePropagation(); dsOpen('ist',{k:(['pltr','nvda','aapl'])[+c.dataset.hid]||'aapl',tab:0}) /* 02.12: промоплитка → «Обзор» бумаги (Figma 15478:56913) */; } },true);
 
   // ── аналитика портфеля: график как на главной (живой), прогноз на год справа от легенды, слайдер и режим рынка ──
   { const jr=rng(91), w=[0]; for(let i=1;i<AN_N;i++) w.push(w[i-1]+(jr()-.5)*2+(jr()<.06?(jr()-.5)*7:0));
